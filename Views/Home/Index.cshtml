@@ -1,8 +1,14 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Detalle cabaña";
     Complejo complejo = ViewBag.Complejo;
 }
 
 <div class="text-center">
     <h1 class="display-4">LA CASA DEL LOBO - CABAÑAS</h1>
+    @foreach(Cabania cabania in complejo.ListaCabaniass().Values){
+        <h2>@cabania.GetNombre() - @cabania.GetId()</h2>
+        <a href="/Cabania/Detalle?idCabania=@cabania.GetId()"><img src="~/images/@cabania.fts(0)"></a>
+
+    }
 </div>

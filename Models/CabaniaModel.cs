@@ -12,11 +12,26 @@ namespace TP01bis.Models{
             Capacidad = capacidad;
             Nombre = nombre;
             Descripcion = descripcion;
-            ListFt = fotos;
+            ListaFt = fotos;
             ListaAmbientes = ambientes;
         }
-
-
-
+        public string fts(int posicion){
+            return ListaFt[posicion];
+        }
+        public string GetNombre(){
+            return Nombre;
+        }
+        public int GetId(){
+            return ID;
+        }
+        public int GetCapacidad(){
+            return Capacidad;
+        }
+        public string GetDescripcion(){
+            return Descripcion;
+        }
+        public List<string> ListAmbientes(){
+            return ListaAmbientes;
+        }
     }
 }

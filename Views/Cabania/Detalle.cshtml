@@ -1,0 +1,27 @@
+
+@{
+    ViewData["Title"] = "Home Page";
+    Cabania cabania = ViewBag.Cabania;
+}
+<section class="text-center">
+    <div>
+        <h1 class="display-4">@cabania.GetNombre()</h1>
+    </div>
+    <div>
+        <a href="/CabaniaController/Detalle?idCabania=@cabania.GetId()"><img src="~/images/@cabania.fts(0)"></a>
+        <p>
+            @cabania.GetDescripcion() <br>
+        </p>
+    </div>
+    <div>
+            Capacidad: @cabania.GetCapacidad() <br> <br>
+            Ambientes: <br> <br>
+            @for(int i = 0; i < cabania.ListAmbientes().Count; i++){
+                <div>
+                    <img src="~/images/@cabania.fts(i+1)">
+                    @cabania.ListAmbientes()[i]
+                </div>
+            }
+        </p>
+    </div>
+</section>
